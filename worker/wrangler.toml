@@ -1,0 +1,8 @@
+name = "lumina-telegram"
+main = "telegram-worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+# Адреса, с которых принимаются заявки. Свой домен добавьте через запятую.
+ORIGINS = "https://cryptocordon-dotcom.github.io,http://localhost:8765"
