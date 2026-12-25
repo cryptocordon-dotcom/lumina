@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BeautySalon","name":"LUMINA Beauty & Wellness & SPA","telephone":"+359897055033","currenciesAccepted":"EUR","address":{"@type":"PostalAddress","streetAddress":"ул. „Сирена“ 10","postalCode":"8256","addressLocality":"Свети Влас","addressCountry":"BG"},"hasMap":"https://maps.app.goo.gl/cGWCoHRrUaRtth7q7","sameAs":["https://www.instagram.com/beauty_lumina_spa_bg/"]}
 </script>
@@ -51,6 +51,7 @@
 
 <main id="top">
   <section class="hero">
+    <canvas class="dust" id="dust" aria-hidden="true"></canvas>
     <div class="hero-art" aria-hidden="true"><img src="assets/hero.webp" width="1048" height="1280" alt="" fetchpriority="high"></div>
     <div class="hero-text">
       <h1 data-i18n="heroTitle">Красота в каждой детали</h1>
@@ -60,6 +61,11 @@
         <a class="btn btn-line" href="#gift" data-i18n="heroGift">Подарить сертификат</a>
       </div>
     </div>
+  </section>
+
+  <section class="reels" id="reels" hidden>
+    <div class="wrap"><h2 data-i18n="reelsTitle">Загляните внутрь</h2></div>
+    <ul class="reel-row" id="reelRow"></ul>
   </section>
 
   <section class="price" id="price">
@@ -207,9 +213,9 @@
   </div>
 </dialog>
 
-<script src="js/config.js"></script>
-<script src="js/data.js"></script>
-<script src="js/i18n.js"></script>
-<script src="js/app.js"></script>
+<script src="js/config.js?v=2"></script>
+<script src="js/data.js?v=2"></script>
+<script src="js/i18n.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
 </body>
 </html>

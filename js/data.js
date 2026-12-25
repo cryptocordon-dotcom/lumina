@@ -283,5 +283,14 @@ const FAMILY = ['m-kids', 's-kids', 'cut-kids'];
 /* Подарочный сертификат */
 const CERT = { amounts: [50, 100, 150, 200, 300], min: 10, max: 2000, popular: ['hamam-massage', 'fy-face', 'm-relax', 'm-general-lift'] };
 
-window.LUMINA_DATA = { CATALOG, COMBOS, GIFT, SPA_DAY, FAMILY, CERT };
+/* Видео салона. Пока список пуст, раздел на сайте скрыт.
+   Файлы: вертикальные 9:16, mp4 (H.264), 6–12 секунд, до 3 МБ, папка video/.
+     file     путь к ролику
+     poster   картинка-обложка (необязательно)
+     service  id услуги: под видео появятся цена и кнопка «в заявку»
+     name     подпись, если услуги нет
+   Пример: { file: 'video/bowls.mp4', poster: 'video/bowls.webp', service: 's-healing' } */
+const VIDEOS = [];
+
+window.LUMINA_DATA = { CATALOG, COMBOS, GIFT, SPA_DAY, FAMILY, CERT, VIDEOS };
 })();

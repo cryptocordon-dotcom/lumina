@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const CFG = window.LUMINA_CONFIG, I18N = window.LUMINA_I18N;
-const { CATALOG, COMBOS, GIFT, SPA_DAY, FAMILY, CERT } = window.LUMINA_DATA;
+const { CATALOG, COMBOS, GIFT, SPA_DAY, FAMILY, CERT, VIDEOS } = window.LUMINA_DATA;
 const $ = id => document.getElementById(id);
 const LANGS = ['ru', 'en', 'bg'], FILTERS = ['men', 'kids', 'combo', 'bbl'], KEY = 'lumina.v1';
 
@@ -80,6 +80,50 @@ function search(q, pool) {
   return pool.filter(it => ws.every(w => it.hay.some(h => h.startsWith(stem(w)) || (w.length > 3 && (near(w, h) || (w.length > 5 && near(stem(w), h.slice(0, stem(w).length))))))));
 }
 
+/* ── движение ── */
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+document.documentElement.classList.add('js');
+/* линии с ромбами рисуются, когда попадают на экран */
+const lineEye = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); lineEye.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+const drawLines = (root, now) => root.querySelectorAll('.rule, .group h3').forEach(n => now ? n.classList.add('seen') : lineEye.observe(n));
+/* золотая пыль в луче света на первом экране */
+(() => {
+  const c = $('dust'), x = c.getContext('2d'); let w, h, raf = 0, seen = false, last = 0;
+  const dots = Array.from({ length: innerWidth < 760 ? 26 : 46 }, () => ({ x: Math.random(), y: Math.random(), r: .6 + Math.random() * 1.7, v: .006 + Math.random() * .014, p: Math.random() * 6.3 }));
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 1.5); w = c.clientWidth; h = c.clientHeight; c.width = w * d; c.height = h * d; x.setTransform(d, 0, 0, d, 0, 0); };
+  const draw = t => {
+    const dt = Math.min((t - last) / 1000, .05); last = t; x.clearRect(0, 0, w, h);
+    for (const o of dots) {
+      o.y -= o.v * dt; o.x += Math.sin(t / 4200 + o.p) * .006 * dt; if (o.y < -.02) { o.y = 1.02; o.x = Math.random(); }
+      const beam = Math.max(.12, 1 - Math.abs(o.x + o.y * .5 - .95) * 1.7);
+      x.globalAlpha = beam * (.35 + .35 * Math.sin(t / 1300 + o.p)); x.fillStyle = '#FFDDA6'; x.beginPath(); x.arc(o.x * w, o.y * h, o.r, 0, 7); x.fill();
+    }
+    raf = requestAnimationFrame(draw);
+  };
+  const run = () => { cancelAnimationFrame(raf); if (seen && !calm.matches) raf = requestAnimationFrame(draw); else x.clearRect(0, 0, w, h); };
+  new ResizeObserver(size).observe(c); size();
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(c);
+  calm.addEventListener('change', run);
+})();
+
+/* ── видео салона ── */
+const playEye = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: on }) => { if (on && !calm.matches) v.play().catch(() => { v.controls = true; }); else v.pause(); }), { threshold: .4 });
+function renderReels() {
+  if (!$('reelRow').children.length && VIDEOS.length) $('reels').hidden = false, $('reelRow').append(...VIDEOS.map(d => {
+    const v = el('video', { src: d.file, muted: true, loop: true, playsInline: true, preload: 'none', controls: calm.matches });
+    if (d.poster) v.poster = d.poster;
+    const li = el('li', { className: 'reel' }, v, el('div', { className: 'reel-info' }));
+    v.onerror = () => { li.hidden = true; $('reels').hidden = [...$('reelRow').children].every(n => n.hidden); };
+    playEye.observe(v); return li;
+  }));
+  VIDEOS.forEach((d, i) => {
+    const it = ITEMS.get(d.service), name = it ? fullName(it) : d.name?.[S.lang] || '', li = $('reelRow').children[i];
+    li.firstChild.setAttribute('aria-label', name);
+    const b = it && chip(T(S.cart.has(it.id) ? 'reelIn' : 'reelAdd'), S.cart.has(it.id), () => { toggle(it.id); li.querySelector('.chip').focus({ preventScroll: true }); });
+    li.lastChild.replaceChildren(...[el('span', {}, name), it && el('b', {}, priceOf(it)), b].filter(Boolean));
+  });
+}
+
 /* ── прайс ── */
 function renderTools() {
   $('tabs').replaceChildren(...[{ id: 'all' }, ...CATALOG].map(c => {
@@ -119,7 +163,7 @@ function renderList() {
       }))))));
   }
   if (!out.length) { const b = el('button', { type: 'button', className: 'btn btn-line' }, T('reset')); b.onclick = reset; out.push(el('div', { className: 'nothing' }, el('p', {}, T('none')), b)); }
-  $('list').replaceChildren(...out);
+  $('list').replaceChildren(...out); drawLines($('list'), !!S.q.trim());
 }
 
 /* ── заявка ── */
@@ -127,6 +171,7 @@ function toggle(id) {
   const had = giftOn();
   S.cart.has(id) ? S.cart.delete(id) : S.cart.add(id);
   if (!had && giftOn()) toast(T('giftOn'));
+  if (S.cart.has(id)) { const r = document.querySelector(`.row[data-id="${id}"]`); r?.classList.remove('glint'); r?.getBoundingClientRect(); r?.classList.add('glint'); }
   sync();
 }
 function sync() {
@@ -137,7 +182,7 @@ function sync() {
   $('bar').hidden = !n;
   $('barSum').textContent = `${n} ${plural(n)}, ${totals().text}`;
   $('barGift').hidden = !giftOn(); $('barGift').textContent = T('giftOn');
-  renderCart();
+  renderCart(); renderReels();
 }
 function renderCart() {
   const line = (name, price, drop, sub) => { const x = el('button', { type: 'button', className: 'x' }, cross()); x.setAttribute('aria-label', `${T('remove')}: ${name}`); x.onclick = () => { drop(); sync(); ($('cart').querySelector('.x') || $('closeCart')).focus(); }; return el('li', {}, el('span', {}, name, sub ? el('small', {}, sub) : null), el('b', {}, price), x); };
@@ -187,7 +232,8 @@ function renderDay() {
     b.onclick = () => { best.forEach(i => S.cart.add(i)); S.day.fill(null); sync(); renderDay(); toast(T('dayAdded')); openSheet(); };
     card.push(b);
   }
-  $('dayCard').replaceChildren(...card);
+  $('dayCard').replaceChildren(...card); drawLines($('dayCard'), true);
+  const done = $('daySteps').querySelectorAll('.step.on'), end = done[done.length - 1]; $('daySteps').style.setProperty('--fill', (end ? end.offsetTop + 2 : 0) + 'px');
 }
 
 /* ── сертификат ── */
@@ -221,7 +267,13 @@ $('giftForm').addEventListener('submit', e => {
   S.certs.push({ design: G.design, ...(G.kind === 'amount' ? { amount: G.amount } : { service: G.service }), to: $('cTo').value.trim(), from: $('cFrom').value.trim(), msg: $('cMsg').value.trim() });
   sync(); openSheet(); toast(T('certAdded'));
 });
-$('cert').addEventListener('pointermove', e => { const r = $('cert').getBoundingClientRect(); $('cert').style.setProperty('--lx', 48 + 34 * (e.clientX - r.left) / r.width + '%'); });
+const stage = $('cert').parentElement;
+stage.addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch' || calm.matches) return;
+  const r = stage.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height, c = $('cert');
+  c.classList.add('held'); c.style.setProperty('--lx', 48 + 34 * px + '%'); c.style.transform = `rotateY(${(px - .5) * 9}deg) rotateX(${(.5 - py) * 7}deg)`;
+});
+stage.addEventListener('pointerleave', () => { $('cert').classList.remove('held'); $('cert').style.transform = ''; });
 
 /* ── текст заявки и отправка ── */
 function message(f, lang) {
