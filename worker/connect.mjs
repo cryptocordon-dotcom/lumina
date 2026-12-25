@@ -35,27 +35,29 @@ do {
 } while (!me?.ok);
 console.log(`✓ Бот @${me.result.username}\n`);
 
-console.log(`2. Куда присылать заявки?
-   Себе: откройте https://t.me/${me.result.username} и нажмите «Старт».
-   В группу: добавьте бота в неё и напишите там /start@${me.result.username}`);
-let chats = new Map();
-for (;;) {
-  await ask('   Когда напишете боту, нажмите здесь Enter: ');
+console.log(`2. Откройте https://t.me/${me.result.username}, нажмите «Старт» и напишите любое слово.
+   Для группы: добавьте бота в неё и напишите там /start@${me.result.username}
+   Жду сообщение, нажимать ничего не нужно…`);
+const chats = new Map();
+for (let i = 0; !chats.size; i++) {
   const u = await tg('getUpdates');
   if (!u.ok) stop('Telegram: ' + u.description);
   for (const x of u.result) { const c = (x.message || x.channel_post || x.my_chat_member)?.chat; if (c) chats.set(c.id, c.title || [c.first_name, c.last_name].filter(Boolean).join(' ')); }
   if (chats.size) break;
-  console.log('   Пока не вижу сообщений. Напишите боту что-нибудь и попробуйте ещё раз.');
+  if (i === 0 && process.platform === 'win32') spawnSync('explorer.exe', [`https://t.me/${me.result.username}`]);
+  if (i > 200) stop('Сообщение боту так и не пришло. Запустите подключение ещё раз.');
+  await sleep(3000);
 }
 const list = [...chats];
 list.forEach(([, n], i) => console.log(`   ${i + 1}. ${n}`));
-let pick;
-do pick = Number(await ask(`   Номер чата для заявок (1–${list.length}): `)); while (!list[pick - 1]);
+let pick = list.length === 1 ? 1 : 0;
+while (!list[pick - 1]) pick = Number(await ask(`   Номер чата для заявок (1–${list.length}): `));
 const chat = String(list[pick - 1][0]);
 rl.close();
 
 console.log('\n3. Cloudflare. Если откроется браузер, войдите или создайте бесплатный аккаунт и разрешите доступ.\n');
-if (wrangler('login --scopes account:read user:read workers:write workers_scripts:write').status) stop('Вход в Cloudflare не выполнен.');
+const who = wrangler('whoami', { stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' });
+if ((who.status || /not authenticated/i.test(who.stdout + who.stderr)) && wrangler('login --scopes account:read user:read workers:write workers_scripts:write').status) stop('Вход в Cloudflare не выполнен.');
 const log = join(tmpdir(), `lumina-${process.pid}.ndjson`);
 if (wrangler('deploy', { env: { ...process.env, WRANGLER_OUTPUT_FILE_PATH: log } }).status) stop('Cloudflare не принял обработчик. Текст ошибки выше.');
 let url;
