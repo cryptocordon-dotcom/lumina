@@ -24,7 +24,7 @@ l.rel='preload';l.as='image';l.fetchPriority='high';l.href='assets/hero'+(day?'-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=5">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BeautySalon","name":"LUMINA Beauty & Wellness & SPA","telephone":"+359897055033","currenciesAccepted":"EUR","address":{"@type":"PostalAddress","streetAddress":"ул. „Сирена“ 10","postalCode":"8256","addressLocality":"Свети Влас","addressCountry":"BG"},"hasMap":"https://maps.app.goo.gl/cGWCoHRrUaRtth7q7","sameAs":["https://www.instagram.com/beauty_lumina_spa_bg/"]}
 </script>
@@ -171,9 +171,18 @@ l.rel='preload';l.as='image';l.fetchPriority='high';l.href='assets/hero'+(day?'-
   </section>
 </main>
 
+<div class="dock">
 <div class="bar" id="bar" hidden>
   <p class="bar-gift" id="barGift" hidden></p>
   <button type="button" class="bar-btn" id="openCart"><span id="barSum"></span><b data-i18n="book">Записаться</b></button>
+</div>
+<nav class="quick" id="quick" data-i18n-label="quickLabel" aria-label="Быстрое меню">
+  <button type="button" id="openPick" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5.500 9-5.500 9-5.500-9zM12 3v18M6.500 12h11"/></svg><span class="q-long" data-i18n="qPick">Быстрый выбор</span><span class="q-short" data-i18n="qPickS">Выбрать</span></button>
+  <button type="button" id="openDeals" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.500 3.500H20.500V11.500L11.500 20.500 3.500 12.500zM16.500 7.500h.01M9 12.500l2.500 2.500"/></svg><span data-i18n="qDeals">Акции</span></button>
+  <a href="#day"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 16.500h12M8.500 4c-1.500 2.500 1.500 4.500 0 8.500M12 4c-1.500 2.500 1.500 4.500 0 8.500M15.500 4c-1.500 2.500 1.500 4.500 0 8.500"/></svg><span data-i18n="qDay">SPA-день</span></a>
+  <a href="#gift"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500h16v4H4zM5.500 12.500V20h13v-7.500M12 8.500V20M12 8.500C8 8.500 7 4 9.500 4S12 8.500 12 8.500 12 4 14.500 4 16 8.500 12 8.500"/></svg><span data-i18n="qGift">Сертификат</span></a>
+  <a href="#contacts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.500-6-6.500-11a6.500 6.500 0 0 1 13 0c0 5-6.500 11-6.500 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg><span data-i18n="qContacts">Контакты</span></a>
+</nav>
 </div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -220,9 +229,32 @@ l.rel='preload';l.as='image';l.fetchPriority='high';l.href='assets/hero'+(day?'-
   </div>
 </dialog>
 
-<script src="js/config.js?v=4"></script>
-<script src="js/data.js?v=4"></script>
-<script src="js/i18n.js?v=4"></script>
-<script src="js/app.js?v=4"></script>
+<dialog class="sheet" id="pick" aria-labelledby="pickTitle">
+  <div class="sheet-head"><h2 id="pickTitle" data-i18n="qPick">Быстрый выбор</h2><button type="button" class="x" data-close data-i18n-label="close" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="sheet-body">
+    <p class="ask" id="pickLead" data-i18n="pickLead">Чего вам хочется?</p>
+    <div class="moods" id="moods" role="group" aria-labelledby="pickLead"></div>
+    <ul class="rows" id="pickRows"></ul>
+    <button type="button" class="link" id="pickAll" data-i18n="pickAll">Весь раздел</button>
+    <p class="fine"><span data-i18n="pickAsk">Не знаете, что выбрать? Позвоните:</span> <a data-phone href="tel:+359897055033">+359 897 055 033</a></p>
+  </div>
+  <div class="sheet-foot" data-foot hidden><button type="button" class="bar-btn"><span></span><b data-i18n="book">Записаться</b></button></div>
+</dialog>
+
+<dialog class="sheet" id="deals" aria-labelledby="dealsTitle">
+  <div class="sheet-head"><h2 id="dealsTitle" data-i18n="dealsTitle">Акции</h2><button type="button" class="x" data-close data-i18n-label="close" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="sheet-body">
+    <div class="hintbox"><b data-i18n="dealsGift">Мужская депиляция от 30 €: нос или уши в подарок</b><div class="chips"><button type="button" class="chip" id="dealsMen" data-i18n="dealsGiftBtn">Выбрать зоны</button></div></div>
+    <h3 class="deals-h" data-i18n="dealsSets">Комплектом дешевле</h3>
+    <ul class="rows" id="dealRows"></ul>
+    <button type="button" class="link" id="dealsAll" data-i18n="dealsAll">Все комбо и акции</button>
+  </div>
+  <div class="sheet-foot" data-foot hidden><button type="button" class="bar-btn"><span></span><b data-i18n="book">Записаться</b></button></div>
+</dialog>
+
+<script src="js/config.js?v=5"></script>
+<script src="js/data.js?v=5"></script>
+<script src="js/i18n.js?v=5"></script>
+<script src="js/app.js?v=5"></script>
 </body>
 </html>

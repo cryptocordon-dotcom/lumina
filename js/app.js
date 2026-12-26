@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const CFG = window.LUMINA_CONFIG, I18N = window.LUMINA_I18N;
-const { CATALOG, COMBOS, GIFT, SPA_DAY, FAMILY, CERT, VIDEOS } = window.LUMINA_DATA;
+const { CATALOG, COMBOS, GIFT, SPA_DAY, FAMILY, PICK, CERT, VIDEOS } = window.LUMINA_DATA;
 const $ = id => document.getElementById(id);
 const LANGS = ['ru', 'en', 'bg'], FILTERS = ['men', 'kids', 'combo', 'bbl'], KEY = 'lumina.v1';
 
@@ -36,7 +36,7 @@ const sum = ids => [...ids].reduce((s, id) => s + ITEMS.get(id).price, 0);
 const certItem = c => c.service ? ITEMS.get(c.service) : { price: c.amount };
 const plural = n => S.lang !== 'ru' ? T(n === 1 ? 'one' : 'many') : T(n % 10 === 1 && n % 100 !== 11 ? 'one' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'few' : 'many');
 let toastT;
-const toast = m => { const n = $('toast'); ($('sheet').open ? $('sheet') : document.body).append(n); n.textContent = m; n.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => n.classList.remove('on'), 2600); };
+const toast = m => { const n = $('toast'); (document.querySelector('dialog[open]') || document.body).append(n); n.textContent = m; n.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => n.classList.remove('on'), 2600); };
 
 /* Итог с учётом «для двоих». Детские услуги не удваиваются. */
 function totals(lang = S.lang) {
@@ -164,6 +164,13 @@ function renderTools() {
   })));
 }
 function reset() { S.filter = null; S.q = $('q').value = ''; S.cat = 'spa'; renderTools(); renderList(); }
+/* строка услуги с отметкой; old — цена тех же услуг по отдельности */
+function row(it, name, old) {
+  const b = press(el('button', { type: 'button', className: 'row' }, el('span', {}, name),
+    el('b', {}, old ? el('s', {}, el('span', { className: 'sr' }, T('oldPrice') + ' '), `${old} €`) : null, priceOf(it)), el('i', { className: 'mark' })), S.cart.has(it.id));
+  b.dataset.id = it.id; b.onclick = () => toggle(it.id);
+  return el('li', {}, b);
+}
 function renderList() {
   const narrowed = S.filter || S.q.trim();
   const pool = [...ITEMS.values()].filter(it => (S.cat === 'all' || it.cat.id === S.cat) && (!S.filter || it.tags.includes(S.filter)));
@@ -178,11 +185,7 @@ function renderList() {
       el('h3', {}, g.name[S.lang]),
       g.note ? el('p', { className: 'note' }, g.note[S.lang]) : null,
       g.menDepil ? el('p', { className: 'perk' }, T('giftRule')) : null,
-      el('ul', { className: 'rows' }, ...items.map(i => {
-        const b = press(el('button', { type: 'button', className: 'row' }, el('span', {}, i.name[S.lang]), el('b', {}, priceOf(i)), el('i', { className: 'mark' })), S.cart.has(i.id));
-        b.dataset.id = i.id; b.onclick = () => toggle(i.id);
-        return el('li', {}, b);
-      }))))));
+      el('ul', { className: 'rows' }, ...items.map(i => row(i, i.name[S.lang])))))));
   }
   if (!out.length) { const b = el('button', { type: 'button', className: 'btn btn-line' }, T('reset')); b.onclick = reset; out.push(el('div', { className: 'nothing' }, el('p', {}, T('none')), b)); }
   $('list').replaceChildren(...out); drawLines($('list'), !!S.q.trim());
@@ -193,7 +196,7 @@ function toggle(id) {
   const had = giftOn();
   S.cart.has(id) ? S.cart.delete(id) : S.cart.add(id);
   if (!had && giftOn()) toast(T('giftOn'));
-  if (S.cart.has(id)) { const r = document.querySelector(`.row[data-id="${id}"]`); r?.classList.remove('glint'); r?.getBoundingClientRect(); r?.classList.add('glint'); }
+  if (S.cart.has(id)) { document.querySelectorAll(`.row[data-id="${id}"]`).forEach(r => { r.classList.remove('glint'); r.getBoundingClientRect(); r.classList.add('glint'); }); }
   sync();
 }
 function sync() {
@@ -203,6 +206,7 @@ function sync() {
   const n = S.cart.size + S.certs.length;
   $('bar').hidden = !n;
   $('barSum').textContent = `${n} ${plural(n)}, ${totals().text}`;
+  document.querySelectorAll('[data-foot]').forEach(f => { f.hidden = !n; f.querySelector('span').textContent = $('barSum').textContent; });
   $('barGift').hidden = !giftOn(); $('barGift').textContent = T('giftOn');
   renderCart(); renderReels();
 }
@@ -234,6 +238,31 @@ function renderCart() {
   $('send').disabled = !(services || S.certs.length);
 }
 function openSheet() { $('viewForm').hidden = false; $('viewDone').hidden = true; renderCart(); const d = new Date(); $('order').date.min = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); if (!$('sheet').open) $('sheet').showModal(); }
+
+/* ── быстрое меню: подбор и акции ── */
+let mood = 0;
+function renderQuick() {
+  $('moods').replaceChildren(...PICK.map((p, i) => { const b = chip(p.name[S.lang], i === mood, () => { mood = i; renderQuick(); $('moods').children[i].focus({ preventScroll: true }); }); return b; }));
+  $('pickRows').replaceChildren(...PICK[mood].items.map(id => row(ITEMS.get(id), fullName(ITEMS.get(id)))));
+  const sets = new Map(); /* один комплект — одна строка, цена «по отдельности» самая полная */
+  for (const c of COMBOS) sets.set(c.give, Math.max(sets.get(c.give) || 0, sum(c.need.map(a => a[0]))));
+  $('dealRows').replaceChildren(...[...sets].map(([id, old]) => row(ITEMS.get(id), fullName(ITEMS.get(id)), old)));
+}
+function goPrice(cat, filter = null) {
+  document.querySelector('dialog[open]')?.close();
+  S.q = $('q').value = ''; S.cat = cat; S.filter = filter; renderTools(); renderList();
+  $('tools').parentElement.scrollIntoView();
+}
+$('openPick').onclick = () => $('pick').showModal();
+$('openDeals').onclick = () => $('deals').showModal();
+$('pickAll').onclick = () => goPrice(PICK[mood].cat, PICK[mood].filter);
+$('dealsMen').onclick = () => goPrice('depil', 'men');
+$('dealsAll').onclick = () => goPrice('all', 'combo');
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
+document.querySelectorAll('[data-foot] button').forEach(b => b.onclick = () => { b.closest('dialog').close(); openSheet(); });
+/* в меню подсвечен раздел, который сейчас на экране */
+const spot = new IntersectionObserver(es => es.forEach(e => { const a = document.querySelector(`.quick [href="#${e.target.id}"]`); e.isIntersecting ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); }), { rootMargin: '-50% 0px -50% 0px' });
+['day', 'gift', 'contacts'].forEach(id => spot.observe($(id)));
 
 /* ── SPA-день ── */
 function renderDay() {
@@ -365,7 +394,7 @@ $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('m
 $('back').onclick = openSheet;
 $('openCart').onclick = openSheet;
 $('closeCart').onclick = $('doneClose').onclick = () => $('sheet').close();
-$('sheet').addEventListener('click', e => { if (e.target === $('sheet')) $('sheet').close(); });
+document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 $('forTwo').onchange = e => { S.forTwo = e.target.checked; sync(); };
 $('family').onchange = e => { S.family = e.target.checked; sync(); };
 $('q').addEventListener('input', e => { S.q = e.target.value; const c = S.q.trim() || S.filter ? 'all' : 'spa'; if (c !== S.cat) { S.cat = c; renderTools(); } renderList(); });
@@ -377,7 +406,7 @@ function setLang(lang) {
   document.querySelectorAll('[data-i18n-ph]').forEach(n => n.placeholder = T(n.dataset.i18nPh));
   document.querySelectorAll('[data-i18n-label]').forEach(n => n.setAttribute('aria-label', T(n.dataset.i18nLabel)));
   document.querySelectorAll('[data-lang]').forEach(b => press(b, b.dataset.lang === lang));
-  themeLabel(); renderTools(); renderList(); renderDay(); renderCertOptions(); renderCert(); sync();
+  themeLabel(); renderTools(); renderList(); renderQuick(); renderDay(); renderCertOptions(); renderCert(); sync();
 }
 document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang));
 document.querySelectorAll('[data-phone]').forEach(a => { a.href = 'tel:' + CFG.PHONE; a.textContent = CFG.PHONE_LABEL; });

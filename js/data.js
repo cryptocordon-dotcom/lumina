@@ -280,6 +280,19 @@ const SPA_DAY = [
 /* Детские услуги для «семейного визита» */
 const FAMILY = ['m-kids', 's-kids', 'cut-kids'];
 
+/* «Быстрый выбор»: желание гостя → 3–4 популярные услуги.
+   cat — раздел прайса для ссылки «Весь раздел», filter — фильтр (необязательно) */
+const PICK = [
+  { name: t('Расслабиться', 'Unwind', 'Релакс'), cat: 'spa', items: ['hamam-massage', 'm-relax', 's-tibet', 's-healing'] },
+  { name: t('Свежее лицо', 'Fresh face', 'Свежо лице'), cat: 'cosm', items: ['d-care', 'm-face-lift', 'rf-face', 'd-biorev'] },
+  { name: t('Волосы', 'Hair', 'Коса'), cat: 'hair', items: ['cut-women', 'te-style', 'col-roots', 'te-repair'] },
+  { name: t('Ногти', 'Nails', 'Нокти'), cat: 'nails', items: ['ma-gel', 'ma-women', 'pe-full', 'ma-japan'] },
+  { name: t('Брови и ресницы', 'Brows & lashes', 'Вежди и мигли'), cat: 'pm', items: ['lam-both', 'lam-lash', 'lam-corr-tint', 'pm-brows-1'] },
+  { name: t('Гладкая кожа', 'Smooth skin', 'Гладка кожа'), cat: 'depil', items: ['wl-full', 'wl-below', 'wb-deep', 'wz-arm'] },
+  { name: t('Мужчинам', 'For men', 'За мъже'), cat: 'all', filter: 'men', items: ['cut-men-combo', 'cut-beard', 'ma-men', 'mz-back'] },
+  { name: t('Детям', 'For kids', 'За деца'), cat: 'all', filter: 'kids', items: FAMILY },
+];
+
 /* Подарочный сертификат */
 const CERT = { amounts: [50, 100, 150, 200, 300], min: 10, max: 2000, popular: ['hamam-massage', 'fy-face', 'm-relax', 'm-general-lift'] };
 
@@ -292,5 +305,5 @@ const CERT = { amounts: [50, 100, 150, 200, 300], min: 10, max: 2000, popular: [
    Пример: { file: 'video/bowls.mp4', poster: 'video/bowls.webp', service: 's-healing' } */
 const VIDEOS = [];
 
-window.LUMINA_DATA = { CATALOG, COMBOS, GIFT, SPA_DAY, FAMILY, CERT, VIDEOS };
+window.LUMINA_DATA = { CATALOG, COMBOS, GIFT, SPA_DAY, FAMILY, PICK, CERT, VIDEOS };
 })();
