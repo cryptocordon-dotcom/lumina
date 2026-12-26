@@ -1,6 +1,7 @@
 /* ночь: тёмная бронза (основная тема); внутри видео цвета всегда ночные */
 :root,.reel{
   --on:#23150b;--goldh:#f0d2a5;--hi:#f8e2bd;--lo:var(--lo);--g:230 194 143;--input:#120b06;--ph:#a88d6d;--tools:#1f140d;--pop:#4b2d13;--sheet:#24160d;
+  --wood1:#3d1d11;--wood2:#1f0e08;--pan1:#4a2414;--pan2:#2b130a;--sheen:rgba(255,190,120,.10);--bar:linear-gradient(170deg,#4d1019,#2a090e 70%);--dam:.08;--dam2:.42;--form:rgba(38,9,13,.86);--lamp:.5;--dim:linear-gradient(rgba(20,8,4,.25),rgba(20,8,4,.72));--dimf:linear-gradient(rgba(20,8,4,.62),rgba(20,8,4,.35));--pool:.38;
   --ray:200 140 72;--ra:.10;--rb:.13;--glint:rgba(255,226,170,.42);--sweep:rgba(255,226,170,.38);--shade:0 0 0;--sk:1;
   --card:linear-gradient(118deg,transparent 48%,rgba(255,205,135,.17) 66%,transparent 82%),linear-gradient(155deg,#5a3717,#38200f 60%,#2c190c);
   --bg:#1A110B;--bg2:#2A1A10;--gold:#E6C28F;--gold2:#C89B62;--gold3:#8A5E34;
@@ -12,6 +13,7 @@
 :root[data-theme=day]{
   --bg:#F7EEDD;--bg2:#EAD8B8;--gold:#74481D;--gold2:#A67A45;--gold3:#9C7443;--text:#3B2412;--mute:#6B4C2D;--line:rgba(130,88,40,.32);--err:#A3301A;
   --on:#FFF6E6;--goldh:#8A5A28;--hi:#a87843;--lo:#54310f;--g:130 84 34;--input:#FFFBF3;--ph:#80633f;--tools:#F4E8D3;--pop:#EAD5B0;--sheet:#F9F1E2;
+  --wood1:#EBD6B0;--wood2:#D9BC8C;--pan1:#F7EAD2;--pan2:#E9D3AC;--sheen:rgba(255,255,255,.6);--bar:linear-gradient(170deg,#F3E3C8,#E8D0A6);--dam:.2;--dam2:.7;--form:rgba(250,242,228,.88);--lamp:.55;--dim:linear-gradient(rgba(255,244,220,.05),rgba(120,72,28,.22));--dimf:linear-gradient(rgba(120,72,28,.22),transparent);--pool:.3;
   --ray:255 255 255;--ra:.55;--rb:.7;--glint:rgba(255,255,255,.85);--sweep:rgba(255,255,255,.75);--shade:92 58 22;--sk:.42;
   --card:linear-gradient(118deg,transparent 48%,rgba(255,255,255,.6) 66%,transparent 82%),linear-gradient(155deg,#F6E9D1,#E2C99F);
   color-scheme:light
@@ -73,7 +75,6 @@ img{display:block;max-width:100%;height:auto}
 [data-theme=day] .hero-art .art-day{display:block}
 [data-theme=day] .brand-emblem{content:url(../assets/emblem-day.webp);height:50px;object-fit:contain}
 [data-theme=day] .brand-text img{content:url(../assets/wordmark-day.webp);aspect-ratio:420/79}
-[data-theme=day] .logo-full{content:url(../assets/hero-day.webp);aspect-ratio:1;object-fit:cover;object-position:50% 36%;--m:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 12%,#000 88%,transparent);-webkit-mask:var(--m);-webkit-mask-composite:source-in;mask:var(--m);mask-composite:intersect}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 @media(max-width:479px){.top{gap:8px;padding-inline:16px}.brand{gap:6px}.brand-emblem{width:52px}.brand-text img{width:104px}.brand-text small{font-size:.67rem}.langs button{min-width:31px}.theme{margin-left:-4px;width:40px}}
 @media(max-width:359px){.top{gap:4px;padding-inline:12px}.brand-emblem{width:42px}.brand-text img{width:92px}.brand-text small{font-size:.6rem}.langs button{min-width:28px}.theme{margin:0 -6px 0 0;width:36px}.bar-btn{padding:0 14px;font-size:.94rem}}
@@ -253,16 +254,64 @@ legend{padding:0;margin-bottom:8px;font-weight:500}
 .field>span{display:block;font-size:.92rem;color:var(--mute);margin-bottom:6px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .err{color:var(--err);font-size:.9rem;margin-top:8px}
-@media(min-width:900px){.gift-grid{grid-template-columns:1.15fr 1fr;gap:64px;align-items:start}.cert-stage{position:sticky;top:100px}}
+@media(min-width:900px){.gift-grid{grid-template-columns:1.08fr 1fr;gap:44px;align-items:start}.cert-stage{position:sticky;top:100px}}
 
 /* ── контакты ── */
 .contacts{border-top:1px solid var(--line);padding-block:56px 160px}
 .contacts-grid{display:grid;gap:36px;align-items:center}
-.logo-full{width:min(280px,70vw);margin:auto}
 .phone{display:inline-block;margin:22px 0 6px;font-size:clamp(1.5rem,5vw,2.1rem);font-weight:500;text-decoration:none;font-variant-numeric:tabular-nums;white-space:nowrap}
 .phone:hover{color:var(--gold)}
 .addr{color:var(--mute);margin-bottom:26px}
-@media(min-width:760px){.contacts-grid{grid-template-columns:380px 1fr;gap:80px}.logo-full{width:340px}}
+
+/* ══ интерьер холла: лепнина, панели, узор бара, зеркало, бра, пол ══ */
+.cornice{height:22px;position:relative;border-block:1px solid var(--gold3);--b:radial-gradient(circle at 42% 36%,#F8E2B8 0 12%,#C8944F 42%,#7a4d20 62%,transparent 66%) 50%/18px 100% repeat-x;background:var(--b),linear-gradient(var(--wood1),var(--wood2))}
+.cornice::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,#FFF6DF 0 30%,rgba(255,226,170,.5) 45%,transparent 66%) 50%/18px 100% repeat-x;-webkit-mask:linear-gradient(100deg,transparent 42%,#000 50%,transparent 58%) 0 0/300% 100%;mask:linear-gradient(100deg,transparent 42%,#000 50%,transparent 58%) 0 0/300% 100%;animation:run 8s linear infinite}
+@keyframes run{from{-webkit-mask-position:100% 0;mask-position:100% 0}60%,to{-webkit-mask-position:0 0;mask-position:0 0}}
+.day-card{position:relative}
+.day-card::before,.panel::before{content:"";position:absolute;inset:10px;pointer-events:none;border:26px solid transparent;border-image:url(../assets/hall/mould.svg) 42/26px}
+
+/* бордовый узор барной стойки */
+@property --mx{syntax:"<length-percentage>";inherits:true;initial-value:20%}
+@property --my{syntax:"<length-percentage>";inherits:true;initial-value:30%}
+.gift{position:relative;isolation:isolate;padding-top:0;background:var(--bar)}
+.gift>.cornice{margin-bottom:64px}
+.gift::before,.gift::after{content:"";position:absolute;inset:22px 0 0;z-index:-1;background:url(../assets/hall/damask.svg) 50% 0/120px 180px;opacity:var(--dam)}
+.gift::after{opacity:var(--dam2);-webkit-mask:radial-gradient(circle 300px at var(--mx) var(--my),#000,transparent);mask:radial-gradient(circle 300px at var(--mx) var(--my),#000,transparent);animation:wander 16s ease-in-out infinite alternate}
+.gift.lit::after{animation:none}
+.gift-form{background:var(--form);padding:clamp(16px,2.2vw,26px);border-radius:14px}
+@keyframes wander{0%{--mx:8%;--my:18%}35%{--mx:88%;--my:34%}70%{--mx:22%;--my:70%}to{--mx:92%;--my:88%}}
+
+/* холл: потолок, стена с зеркалом, пол */
+.contacts{position:relative;border:0;padding:0;background:linear-gradient(var(--wood1),var(--wood2));overflow:clip}
+.ceiling,.floor{position:relative;overflow:hidden}
+.ceiling{height:clamp(80px,11vw,140px)}.floor{height:clamp(190px,20vw,260px);border-top:14px solid var(--wood2);box-shadow:inset 0 2px 0 var(--gold3)}
+.ceiling i,.floor i{position:absolute;inset-inline:-12%;height:560px;will-change:transform}
+.ceiling i{bottom:0;transform-origin:50% 100%;background:url(../assets/hall/ceiling.svg) 50% 100%/200px 150px;transform:perspective(520px) rotateX(-64deg)}
+.floor i{top:0;transform-origin:50% 0;background:url(../assets/hall/floor.svg) 50% 0/150px 150px;transform:perspective(520px) rotateX(64deg)}
+.ceiling::after,.floor::after{content:"";position:absolute;inset:0;background:var(--dim)}
+.floor::after{background:radial-gradient(60% 90% at 30% 0,rgba(255,206,120,var(--pool)),transparent),var(--dimf)}
+@supports(animation-timeline:view()){
+  .ceiling i{animation:walkc linear both;animation-timeline:view()}.floor i{animation:walkf linear both;animation-timeline:view()}
+}
+@keyframes walkc{from{transform:perspective(520px) rotateX(-64deg) translateY(0)}to{transform:perspective(520px) rotateX(-64deg) translateY(150px)}}
+@keyframes walkf{from{transform:perspective(520px) rotateX(64deg) translateY(-150px)}to{transform:perspective(520px) rotateX(64deg) translateY(0)}}
+.contacts-grid{padding-block:36px;gap:20px;align-items:stretch}
+.panel{position:relative;padding:52px 44px;background:linear-gradient(118deg,transparent 40%,var(--sheen) 60%,transparent 78%),linear-gradient(160deg,var(--pan1),var(--pan2));box-shadow:inset 0 0 0 1px rgb(var(--shade)/.25),inset 0 2px 14px rgb(var(--shade)/calc(.5*var(--sk)));border-radius:4px;display:flex;flex-direction:column;justify-content:center}
+.panel::before{inset:12px;border-width:42px;border-image-width:42px}
+.panel-mirror{flex-direction:row;align-items:center;gap:clamp(0px,1vw,14px);padding:34px 30px}
+.mirror{width:min(290px,56vw);flex:none}.mirror svg{display:block;width:100%;filter:drop-shadow(0 14px 18px rgb(var(--shade)/.4))}
+.ray{transform:skewX(-18deg);animation:glance 7s 1s ease-in-out infinite}
+@keyframes glance{0%,35%{transform:translateX(-30px) skewX(-18deg)}80%,to{transform:translateX(420px) skewX(-18deg)}}
+.sconce{position:relative;flex:0 1 92px;min-width:0;margin-top:-60px}
+.sconce svg{display:block;width:100%;position:relative}
+.sconce::before{content:"";position:absolute;left:50%;top:26%;width:330px;height:330px;margin:-165px;background:radial-gradient(circle,rgba(255,206,120,var(--lamp)),rgba(255,180,80,calc(var(--lamp)*.35)) 34%,transparent 66%);animation:candle 5s ease-in-out infinite alternate}
+@keyframes candle{0%,to{transform:scale(1)}30%{transform:scale(1.05)}55%{transform:scale(.97)}80%{transform:scale(1.04)}}
+.shade{transition:filter .2s}.drops{animation:twinkle 3.4s ease-in-out infinite alternate}@keyframes twinkle{from{opacity:.45}}
+.js .panel-mirror:not(.seen) .sconce::before{opacity:0}.js .panel-mirror:not(.seen) .shade{filter:brightness(.35) saturate(.6)}
+.js .panel-mirror.seen .shade{animation:ignite 1.3s .5s both}.sconce::before{transition:opacity 1s .85s}
+@keyframes ignite{0%,18%,30%{filter:brightness(.35) saturate(.6)}22%,26%{filter:brightness(1.1)}40%,to{filter:none}}
+@media(max-width:899px){.panel{padding:46px 34px}.panel-mirror{justify-content:center;padding:30px 14px}}
+@media(min-width:900px){.contacts-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px}.panel-mirror{justify-content:center}}
 
 /* ── нижняя панель и уведомление ── */
 .dock{position:fixed;z-index:8;inset:auto 0 0;display:flex;flex-direction:column;align-items:center;pointer-events:none}

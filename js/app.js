@@ -319,6 +319,11 @@ $('giftForm').addEventListener('submit', e => {
   S.certs.push({ design: G.design, ...(G.kind === 'amount' ? { amount: G.amount } : { service: G.service }), to: $('cTo').value.trim(), from: $('cFrom').value.trim(), msg: $('cMsg').value.trim() });
   sync(); openSheet(); toast(T('certAdded'));
 });
+/* бра зажигаются, когда гость доходит до «холла» */
+lineEye.observe($('contacts').querySelector('.panel-mirror'));
+/* золотой узор проявляется под курсором, как отблеск на барной стойке */
+$('gift').addEventListener('pointermove', e => { if (e.pointerType === 'touch' || calm.matches) return; const r = $('gift').getBoundingClientRect(); $('gift').classList.add('lit'); $('gift').style.setProperty('--mx', e.clientX - r.left + 'px'); $('gift').style.setProperty('--my', e.clientY - r.top + 'px'); });
+$('gift').addEventListener('pointerleave', () => $('gift').classList.remove('lit'));
 const stage = $('cert').parentElement;
 stage.addEventListener('pointermove', e => {
   if (e.pointerType === 'touch' || calm.matches) return;

@@ -24,7 +24,7 @@ l.rel='preload';l.as='image';l.fetchPriority='high';l.href='assets/hero'+(day?'-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BeautySalon","name":"LUMINA Beauty & Wellness & SPA","telephone":"+359897055033","currenciesAccepted":"EUR","address":{"@type":"PostalAddress","streetAddress":"ул. „Сирена“ 10","postalCode":"8256","addressLocality":"Свети Влас","addressCountry":"BG"},"hasMap":"https://maps.app.goo.gl/cGWCoHRrUaRtth7q7","sameAs":["https://www.instagram.com/beauty_lumina_spa_bg/"]}
 </script>
@@ -70,6 +70,8 @@ l.rel='preload';l.as='image';l.fetchPriority='high';l.href='assets/hero'+(day?'-
     </div>
   </section>
 
+  <div class="cornice" aria-hidden="true"></div>
+
   <section class="reels" id="reels" hidden>
     <div class="wrap"><h2 data-i18n="reelsTitle">Загляните внутрь</h2><p class="lead" data-i18n="reelsLead">Холл, поющие чаши и массаж: так выглядит ваш визит.</p></div>
     <ul class="reel-row" id="reelRow"></ul>
@@ -110,6 +112,7 @@ l.rel='preload';l.as='image';l.fetchPriority='high';l.href='assets/hero'+(day?'-
   </section>
 
   <section class="gift" id="gift">
+    <div class="cornice" aria-hidden="true"></div>
     <div class="wrap">
       <h2 data-i18n="giftTitle">Подарочный сертификат</h2>
       <p class="lead" data-i18n="giftLead">На сумму или на конкретную процедуру. Меняйте поля и сразу смотрите, как он выглядит.</p>
@@ -156,9 +159,19 @@ l.rel='preload';l.as='image';l.fetchPriority='high';l.href='assets/hero'+(day?'-
   </section>
 
   <section class="contacts" id="contacts">
+    <div class="ceiling" aria-hidden="true"><i></i></div>
+    <div class="cornice" aria-hidden="true"></div>
     <div class="wrap contacts-grid">
-      <img class="logo-full" src="assets/logo-full.webp" width="720" height="689" alt="LUMINA Beauty & Wellness & SPA" loading="lazy">
-      <div>
+      <div class="panel panel-mirror" role="img" aria-label="LUMINA Beauty & Wellness & SPA">
+        <div class="sconce "><svg viewBox="0 0 120 170"><g fill="none" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"><path d="M60 118C36 122 26 104 30 78M60 118C84 122 94 104 90 78M60 92v40M60 104c-9 0-13-7-8-12M60 104c9 0 13-7 8-12"/></g><path fill="url(#gold)" d="M60 78c7 9 7 17 0 24-7-7-7-15 0-24zM60 130c5 7 5 13 0 20-5-7-5-13 0-20zM20 74h20l-4 8H24zM80 74h20l-4 8H84z"/><path class="shade" stroke="#B98A50" stroke-width="1.200" fill="url(#shade)" d="M20 28h20l12 42H8zM80 28h20l12 42H68z"/><path fill="none" stroke="#B98A50" stroke-width="2" d="M20 28h20M80 28h20M8 70h44M68 70h44"/><g class="drops" fill="#FFE9C4"><circle cx="16" cy="92" r="2.500"/><circle cx="16" cy="101" r="3.500"/><circle cx="44" cy="92" r="2.500"/><circle cx="44" cy="101" r="3.500"/><circle cx="76" cy="92" r="2.500"/><circle cx="76" cy="101" r="3.500"/><circle cx="104" cy="92" r="2.500"/><circle cx="104" cy="101" r="3.500"/><circle cx="60" cy="160" r="4"/></g></svg></div>
+        <div class="mirror"><svg viewBox="0 0 320 440" aria-hidden="true"><defs><linearGradient id="gold" x2="1" y2="1"><stop stop-color="#FBE6BE"/><stop offset=".3" stop-color="#C8944F"/><stop offset=".55" stop-color="#F3D29B"/><stop offset=".8" stop-color="#8A5A28"/><stop offset="1" stop-color="#E6C28F"/></linearGradient><linearGradient id="shade" y2="1" x2="0"><stop stop-color="#FFE3A8"/><stop offset=".6" stop-color="#FFC765"/><stop offset="1" stop-color="#FFF1CC"/></linearGradient><linearGradient id="glass" x2="1" y2="1"><stop stop-color="#5a3719"/><stop offset=".5" stop-color="#2b180c"/><stop offset="1" stop-color="#46290f"/></linearGradient><linearGradient id="ray"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#FFF0D0" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="oval"><ellipse cx="160" cy="228" rx="112" ry="156"/></clipPath></defs>
+          <ellipse cx="160" cy="228" rx="112" ry="156" fill="url(#glass)"/><image href="assets/logo-full.webp" x="68" y="140" width="184" height="176"/>
+          <g clip-path="url(#oval)"><path class="ray" fill="url(#ray)" d="M-60 40h90v380h-90z"/></g>
+          <g fill="none"><ellipse cx="160" cy="228" rx="122" ry="166" stroke="#4a2c10" stroke-width="24"/><ellipse cx="160" cy="228" rx="122" ry="166" stroke="url(#gold)" stroke-width="18"/><ellipse cx="160" cy="228" rx="122" ry="166" stroke="#6b431d" stroke-opacity=".7" stroke-width="7" stroke-dasharray="2 11"/><ellipse cx="160" cy="228" rx="111" ry="155" stroke="#FBE6BE" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 7"/><ellipse cx="160" cy="228" rx="135" ry="179" stroke="url(#gold)" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 14.500"/></g>
+          <g fill="url(#gold)" stroke="#6b431d" stroke-width=".8"><path d="M160 58q10.35 -23.0 0 -43.699999999999996q-10.35 20.7 0 43.699999999999996z" transform="rotate(-76 160 58)"/><path d="M160 58q10.35 -23.0 0 -43.699999999999996q-10.35 20.7 0 43.699999999999996z" transform="rotate(-50 160 58)"/><path d="M160 58q10.35 -23.0 0 -43.699999999999996q-10.35 20.7 0 43.699999999999996z" transform="rotate(-25 160 58)"/><path d="M160 58q10.35 -23.0 0 -43.699999999999996q-10.35 20.7 0 43.699999999999996z" transform="rotate(0 160 58)"/><path d="M160 58q10.35 -23.0 0 -43.699999999999996q-10.35 20.7 0 43.699999999999996z" transform="rotate(25 160 58)"/><path d="M160 58q10.35 -23.0 0 -43.699999999999996q-10.35 20.7 0 43.699999999999996z" transform="rotate(50 160 58)"/><path d="M160 58q10.35 -23.0 0 -43.699999999999996q-10.35 20.7 0 43.699999999999996z" transform="rotate(76 160 58)"/><path d="M160 402q7.6499999999999995 -17.0 0 -32.3q-7.6499999999999995 15.299999999999999 0 32.3z" transform="rotate(104 160 402)"/><path d="M160 402q7.6499999999999995 -17.0 0 -32.3q-7.6499999999999995 15.299999999999999 0 32.3z" transform="rotate(130 160 402)"/><path d="M160 402q7.6499999999999995 -17.0 0 -32.3q-7.6499999999999995 15.299999999999999 0 32.3z" transform="rotate(155 160 402)"/><path d="M160 402q7.6499999999999995 -17.0 0 -32.3q-7.6499999999999995 15.299999999999999 0 32.3z" transform="rotate(180 160 402)"/><path d="M160 402q7.6499999999999995 -17.0 0 -32.3q-7.6499999999999995 15.299999999999999 0 32.3z" transform="rotate(205 160 402)"/><path d="M160 402q7.6499999999999995 -17.0 0 -32.3q-7.6499999999999995 15.299999999999999 0 32.3z" transform="rotate(230 160 402)"/><path d="M160 402q7.6499999999999995 -17.0 0 -32.3q-7.6499999999999995 15.299999999999999 0 32.3z" transform="rotate(256 160 402)"/><circle cx="160" cy="56" r="9"/><circle cx="160" cy="403" r="7"/></g></svg></div>
+        <div class="sconce "><svg viewBox="0 0 120 170"><g fill="none" stroke="url(#gold)" stroke-width="4" stroke-linecap="round"><path d="M60 118C36 122 26 104 30 78M60 118C84 122 94 104 90 78M60 92v40M60 104c-9 0-13-7-8-12M60 104c9 0 13-7 8-12"/></g><path fill="url(#gold)" d="M60 78c7 9 7 17 0 24-7-7-7-15 0-24zM60 130c5 7 5 13 0 20-5-7-5-13 0-20zM20 74h20l-4 8H24zM80 74h20l-4 8H84z"/><path class="shade" stroke="#B98A50" stroke-width="1.200" fill="url(#shade)" d="M20 28h20l12 42H8zM80 28h20l12 42H68z"/><path fill="none" stroke="#B98A50" stroke-width="2" d="M20 28h20M80 28h20M8 70h44M68 70h44"/><g class="drops" fill="#FFE9C4"><circle cx="16" cy="92" r="2.500"/><circle cx="16" cy="101" r="3.500"/><circle cx="44" cy="92" r="2.500"/><circle cx="44" cy="101" r="3.500"/><circle cx="76" cy="92" r="2.500"/><circle cx="76" cy="101" r="3.500"/><circle cx="104" cy="92" r="2.500"/><circle cx="104" cy="101" r="3.500"/><circle cx="60" cy="160" r="4"/></g></svg></div>
+      </div>
+      <div class="panel">
         <h2 data-i18n="contactsTitle">Ждём вас в Святом Власе</h2>
         <a class="phone" data-phone href="tel:+359897055033">+359 897 055 033</a>
         <p class="addr" data-i18n="address">ул. „Сирена“ 10, 8256 Свети Влас</p>
@@ -168,6 +181,7 @@ l.rel='preload';l.as='image';l.fetchPriority='high';l.href='assets/hero'+(day?'-
         </div>
       </div>
     </div>
+    <div class="floor" aria-hidden="true"><i></i></div>
   </section>
 </main>
 
@@ -252,9 +266,9 @@ l.rel='preload';l.as='image';l.fetchPriority='high';l.href='assets/hero'+(day?'-
   <div class="sheet-foot" data-foot hidden><button type="button" class="bar-btn"><span></span><b data-i18n="book">Записаться</b></button></div>
 </dialog>
 
-<script src="js/config.js?v=6"></script>
-<script src="js/data.js?v=6"></script>
-<script src="js/i18n.js?v=6"></script>
-<script src="js/app.js?v=6"></script>
+<script src="js/config.js?v=7"></script>
+<script src="js/data.js?v=7"></script>
+<script src="js/i18n.js?v=7"></script>
+<script src="js/app.js?v=7"></script>
 </body>
 </html>
