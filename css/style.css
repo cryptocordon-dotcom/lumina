@@ -111,6 +111,20 @@ img{display:block;max-width:100%;height:auto}
 .reel-info .chip{grid-column:1/-1;justify-self:start;pointer-events:auto}
 .reel-info .chip:not([aria-pressed=true]){background:rgba(26,17,11,.72)}
 
+/* окна раскрываются от середины, как шторы */
+.js .reel{clip-path:inset(0 50% round 14px);transition:clip-path 1.3s calc(var(--i,0)*.16s) cubic-bezier(.2,.7,.2,1)}
+.js .reel.seen{clip-path:inset(0 0 round 14px)}
+.reel video{cursor:pointer}
+@media(min-width:940px){
+  .reels{max-width:1240px;margin:auto;padding:56px var(--pad) 72px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center}
+  .reels>.wrap{padding:0;margin:0}
+  .reel-row{padding:0 0 44px;margin:0;overflow:visible}
+  .reel{width:clamp(200px,20.5vw,264px)}
+  .reel:nth-child(2){transform:translateY(44px)}
+  @supports(animation-timeline:view()){.reel video{animation:drift linear both;animation-timeline:view()}}
+}
+@keyframes drift{from{transform:scale(1.14) translateY(-5%)}to{transform:scale(1.14) translateY(5%)}}
+
 /* ── прайс ── */
 .price{padding-top:32px}
 .tools{position:sticky;top:0;z-index:5;margin-top:24px;padding:12px 0 0;background:var(--tools);border-bottom:1px solid var(--line)}

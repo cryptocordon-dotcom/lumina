@@ -1,6 +1,8 @@
 # исходники от салона, сайту не нужны
 /photo_*.jpg
 /logo.jpg
+/*.mp4
+/*.MP4
 
 .wrangler/
 node_modules/

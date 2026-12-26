@@ -131,12 +131,13 @@ const drawLines = (root, now) => root.querySelectorAll('.rule, .group h3').forEa
 /* ── видео салона ── */
 const playEye = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: on }) => { if (on && !calm.matches) v.play().catch(() => { v.controls = true; }); else v.pause(); }), { threshold: .4 });
 function renderReels() {
-  if (!$('reelRow').children.length && VIDEOS.length) $('reels').hidden = false, $('reelRow').append(...VIDEOS.map(d => {
+  if (!$('reelRow').children.length && VIDEOS.length) $('reels').hidden = false, $('reelRow').append(...VIDEOS.map((d, i) => {
     const v = el('video', { src: d.file, muted: true, loop: true, playsInline: true, preload: 'none', controls: calm.matches });
     if (d.poster) v.poster = d.poster;
     const li = el('li', { className: 'reel' }, v, el('div', { className: 'reel-info' }));
     v.onerror = () => { li.hidden = true; $('reels').hidden = [...$('reelRow').children].every(n => n.hidden); };
-    playEye.observe(v); return li;
+    v.onclick = () => v.paused ? v.play() : v.pause(); /* касание ставит на паузу */
+    li.style.setProperty('--i', i); lineEye.observe(li); playEye.observe(v); return li;
   }));
   VIDEOS.forEach((d, i) => {
     const it = ITEMS.get(d.service), name = it ? fullName(it) : d.name?.[S.lang] || '', li = $('reelRow').children[i];

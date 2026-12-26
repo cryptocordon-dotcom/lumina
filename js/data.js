@@ -303,7 +303,11 @@ const CERT = { amounts: [50, 100, 150, 200, 300], min: 10, max: 2000, popular: [
      service  id услуги: под видео появятся цена и кнопка «в заявку»
      name     подпись, если услуги нет
    Пример: { file: 'video/bowls.mp4', poster: 'video/bowls.webp', service: 's-healing' } */
-const VIDEOS = [];
+const VIDEOS = [
+  { file: 'video/hall.mp4', poster: 'video/hall.webp', name: t('Холл салона', 'The salon lounge', 'Лоби на салона') },
+  { file: 'video/bowls.mp4', poster: 'video/bowls.webp', service: 's-healing' },
+  { file: 'video/massage.mp4', poster: 'video/massage.webp', service: 'm-back' },
+];
 
 window.LUMINA_DATA = { CATALOG, COMBOS, GIFT, SPA_DAY, FAMILY, PICK, CERT, VIDEOS };
 })();
