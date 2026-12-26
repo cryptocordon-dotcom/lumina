@@ -82,6 +82,28 @@ function search(q, pool) {
 
 /* ── движение ── */
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ── день и ночь ── */
+const root = document.documentElement, isDay = () => root.dataset.theme === 'day';
+const themeLabel = () => { $('theme').title = T(isDay() ? 'toNight' : 'toDay'); $('theme').setAttribute('aria-label', $('theme').title); };
+const setTheme = day => {
+  if (day) root.dataset.theme = 'day'; else delete root.dataset.theme;
+  document.querySelector('meta[name=theme-color]').content = day ? '#F7EEDD' : '#1A110B';
+  try { localStorage.setItem('lumina.theme', day ? 'day' : 'night'); } catch { /* приватный режим */ }
+  themeLabel();
+};
+/* новая тема раскрывается кругом от кнопки */
+$('theme').onclick = async () => {
+  const day = !isDay(), art = document.querySelector(day ? '.art-day' : '.art-night');
+  art.loading = 'eager';
+  await Promise.race([art.decode().catch(() => {}), new Promise(r => setTimeout(r, 700))]);
+  if (!document.startViewTransition || calm.matches) return setTheme(day);
+  const b = $('theme').getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+  const far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  document.startViewTransition(() => setTheme(day)).ready.then(() => root.animate(
+    { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] },
+    { duration: 750, easing: 'cubic-bezier(.4,0,.2,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+};
 document.documentElement.classList.add('js');
 /* линии с ромбами рисуются, когда попадают на экран */
 const lineEye = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('seen'); lineEye.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
@@ -96,7 +118,7 @@ const drawLines = (root, now) => root.querySelectorAll('.rule, .group h3').forEa
     for (const o of dots) {
       o.y -= o.v * dt; o.x += Math.sin(t / 4200 + o.p) * .006 * dt; if (o.y < -.02) { o.y = 1.02; o.x = Math.random(); }
       const beam = Math.max(.12, 1 - Math.abs(o.x + o.y * .5 - .95) * 1.7);
-      x.globalAlpha = beam * (.35 + .35 * Math.sin(t / 1300 + o.p)); x.fillStyle = '#FFDDA6'; x.beginPath(); x.arc(o.x * w, o.y * h, o.r, 0, 7); x.fill();
+      x.globalAlpha = beam * (.35 + .35 * Math.sin(t / 1300 + o.p)); x.fillStyle = isDay() ? '#A8702A' : '#FFDDA6'; x.beginPath(); x.arc(o.x * w, o.y * h, o.r, 0, 7); x.fill();
     }
     raf = requestAnimationFrame(draw);
   };
@@ -355,7 +377,7 @@ function setLang(lang) {
   document.querySelectorAll('[data-i18n-ph]').forEach(n => n.placeholder = T(n.dataset.i18nPh));
   document.querySelectorAll('[data-i18n-label]').forEach(n => n.setAttribute('aria-label', T(n.dataset.i18nLabel)));
   document.querySelectorAll('[data-lang]').forEach(b => press(b, b.dataset.lang === lang));
-  renderTools(); renderList(); renderDay(); renderCertOptions(); renderCert(); sync();
+  themeLabel(); renderTools(); renderList(); renderDay(); renderCertOptions(); renderCert(); sync();
 }
 document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => setLang(b.dataset.lang));
 document.querySelectorAll('[data-phone]').forEach(a => { a.href = 'tel:' + CFG.PHONE; a.textContent = CFG.PHONE_LABEL; });
